@@ -1,0 +1,29 @@
+[project]
+name = "notes-mcp"
+version = "0.1.0"
+description = "A personal knowledge/notes MCP server — lets Claude create, search, and manage notes in a local SQLite database."
+readme = "README.md"
+authors = [
+    { name = "Gabriel D", email = "Gabed5303@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.28.1",
+]
+
+[project.scripts]
+notes-mcp = "notes_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.24,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
